@@ -32,7 +32,7 @@ class Program
 
         while (userInput is null)
         {
-            Console.WriteLine("Enter command name, Ex : Resume");
+            Console.WriteLine("Enter command name and separate parameters with a space :");
             userInput = Console.ReadLine();
             if (userInput is null || string.IsNullOrWhiteSpace(userInput))
             {
@@ -42,7 +42,13 @@ class Program
                 continue;
             }
 
-            bool result = ex05.InvokeMethod(movie, userInput);
+            string[] inputParts = userInput.Split(' ');
+            string methodName = inputParts[0];
+            object[] parameters = [];
+            if (inputParts.Length > 1)
+                parameters = inputParts.Skip(1).ToArray();
+
+            bool result = ex05.InvokeMethod(movie, methodName, parameters);
             if (!result)
             {
                 Console.WriteLine("This command does not exists or does not match the expected signature!");
@@ -50,5 +56,7 @@ class Program
                 userInput = null;
             }
         }
+
+        movie.Resume();
     }
 }

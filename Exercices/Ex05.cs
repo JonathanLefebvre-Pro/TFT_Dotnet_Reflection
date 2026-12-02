@@ -4,7 +4,7 @@ namespace Exercices;
 
 public class Ex05
 {
-    public bool InvokeMethod(object obj, string methodName)
+    public bool InvokeMethod(object obj, string methodName, params object[] args)
     {
         Type type = obj.GetType();
 
@@ -14,13 +14,14 @@ public class Ex05
 
         MethodInfo? method = methods.SingleOrDefault(m => m.Name == methodName);
 
-        if (method is null || method.GetParameters().Length > 0) return false;
+        if (method is null || method.GetParameters().Length != args.Length) return false;
 
+        //TODO : Convert type
         if (method.ReturnType == typeof(void))
-            method.Invoke(obj, null);
+            method.Invoke(obj, args);
         else
         {
-            object? result = method.Invoke(obj, null);
+            object? result = method.Invoke(obj, args);
             Console.WriteLine("Resume : {0}", result?.ToString());
         }
         return true;
