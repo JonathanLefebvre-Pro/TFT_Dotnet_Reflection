@@ -1,0 +1,54 @@
+﻿using Exercices.Entities;
+
+namespace Exercices;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        //Ex 01
+        //Ex01 ex01 = new Ex01();
+        //ex01.DescribeType(typeof(Movie));
+
+        //Ex02
+        //Ex02 ex02 = new Ex02();
+        //Movie movie = new Movie { Id = 1, Titre = "Inception", Annee = 2010, Note = 8.8 };
+        //Console.WriteLine(ex02.Dump(movie));
+
+        //Ex03
+        //Ex03 ex03 = new Ex03();
+        //Movie movie = new Movie { Id = 1, Titre = "Inception", Annee = 2010, Note = 8.8, NullableTest = 43 };
+        //ex03.DefineValue(movie, "NullableTest", null!);
+
+        //Ex04
+        //Ex04 ex04 = new Ex04();
+        //Movie movie = new Movie { Id = 1, Titre = "Inception", Annee = 2010, Note = 8.8 };
+        //ex04.SetPrivateField(movie, "_commentaireInterne", 43);
+
+        //Ex05
+        Ex05 ex05 = new Ex05();
+        Movie movie = new Movie { Id = 1, Titre = "Inception", Annee = 2010, Note = 8.8 };
+        string? userInput = null;
+
+        while (userInput is null)
+        {
+            Console.WriteLine("Enter command name, Ex : Resume");
+            userInput = Console.ReadLine();
+            if (userInput is null || string.IsNullOrWhiteSpace(userInput))
+            {
+                Console.WriteLine("You entered a unknown command !");
+                Console.WriteLine("Try again.");
+                userInput = null;
+                continue;
+            }
+
+            bool result = ex05.InvokeMethod(movie, userInput);
+            if (!result)
+            {
+                Console.WriteLine("This command does not exists or does not match the expected signature!");
+                Console.WriteLine("Try again.");
+                userInput = null;
+            }
+        }
+    }
+}
