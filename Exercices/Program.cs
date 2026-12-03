@@ -33,7 +33,11 @@ class Program
         while (userInput is null)
         {
             Console.WriteLine("Enter command name and separate parameters with a space :");
+
+            //Wait user input
             userInput = Console.ReadLine();
+
+            //Process user input and restart if empty
             if (userInput is null || string.IsNullOrWhiteSpace(userInput))
             {
                 Console.WriteLine("You entered a unknown command !");
@@ -42,21 +46,26 @@ class Program
                 continue;
             }
 
+            //Parse user input to command and parameters
             string[] inputParts = userInput.Split(' ');
             string methodName = inputParts[0];
             object[] parameters = [];
             if (inputParts.Length > 1)
                 parameters = inputParts.Skip(1).ToArray();
 
+            //Invoke command
             bool result = ex05.InvokeMethod(movie, methodName, parameters);
             if (!result)
             {
                 Console.WriteLine("This command does not exists or does not match the expected signature!");
                 Console.WriteLine("Try again.");
                 userInput = null;
+                continue;
             }
-        }
 
-        movie.Resume();
+            //Command was well executed -> Go back to the begening
+            userInput = null;
+            continue;
+        }
     }
 }

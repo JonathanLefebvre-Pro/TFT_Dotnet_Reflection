@@ -16,12 +16,20 @@ public class Ex05
 
         if (method is null || method.GetParameters().Length != args.Length) return false;
 
-        //TODO : Convert type
+        object[] parameters = new Object[method.GetParameters().Length];
+        ParameterInfo[] parameterInfos = method.GetParameters();
+        for (int i = 0; i < parameters.Length; i++)
+        {
+            parameters[i] = Convert.ChangeType(args[i], parameterInfos[i].ParameterType);
+        }
+
         if (method.ReturnType == typeof(void))
-            method.Invoke(obj, args);
+        {
+            method.Invoke(obj, parameters);
+        }
         else
         {
-            object? result = method.Invoke(obj, args);
+            object? result = method.Invoke(obj, parameters);
             Console.WriteLine("Resume : {0}", result?.ToString());
         }
         return true;
