@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="Exercices.Test/Exercices.Test.csproj" />
   <Project Path="Exercices/Exercices.csproj" />
 </Solution>

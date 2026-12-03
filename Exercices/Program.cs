@@ -1,4 +1,8 @@
-﻿using Exercices.Entities;
+﻿using System.Diagnostics;
+using System.Runtime.CompilerServices;
+using Exercices.Dtos;
+using Exercices.Entities;
+using Exercices.Interfaces;
 
 namespace Exercices;
 
@@ -26,7 +30,7 @@ class Program
         //ex04.SetPrivateField(movie, "_commentaireInterne", 43);
 
         //Ex05
-        Ex05 ex05 = new Ex05();
+        /*Ex05 ex05 = new Ex05();
         Movie movie = new Movie { Id = 1, Titre = "Inception", Annee = 2010, Note = 8.8 };
         string? userInput = null;
 
@@ -66,6 +70,38 @@ class Program
             //Command was well executed -> Go back to the begening
             userInput = null;
             continue;
+        }*/
+
+        //Ex06
+        /*Movie movie = new Movie { Id = 1, Titre = "Inception", Annee = 2010, Note = 8.8 };
+        Ex06 ex06 = new Ex06();
+        List<string> validationErrors = ex06.Validate(movie);
+        if (validationErrors.Count() is 0)
+            Console.WriteLine("The object is valid !");
+        else
+        {
+            foreach (string error in validationErrors)
+                Console.WriteLine("Validation Error : {0}", error);
+        }*/
+
+        //Ex07
+        //Ex07 ex07 = new Ex07();
+        //ex07.List();
+
+        //Ex08
+        Movie movie = new Movie { Id = 1, Titre = "Inception", Annee = 2010, Note = 8.8, NullableTest = 20 };
+        Console.WriteLine("Movie : " + movie.Resume());
+        MovieDto dto = Ex08.Mapper<Movie, MovieDto>(movie);
+        Console.WriteLine("MovieDto : " + dto.Resume());
+
+        /*var chrono = Stopwatch.StartNew();
+        Movie movie = new Movie { Id = 1, Titre = "Inception", Annee = 2010, Note = 8.8 };
+        for (int i = 0; i < 1_000_000; i++)
+        {
+            MovieDto dto = Ex08.Mapper<Movie, MovieDto>(movie);
+            //Console.WriteLine(dto.Resume());
         }
+        chrono.Stop();
+        Console.WriteLine($"Durée : {chrono.ElapsedMilliseconds} ms");*/
     }
 }
